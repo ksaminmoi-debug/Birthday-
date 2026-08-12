@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday My Love! ❤️🎂</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at center, #2b0836, #150621, #090310);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating Particles Canvas */
+    #bgCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 450px;
+      padding: 20px 16px 40px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    /* Unlock Surprise Screen */
+    .unlock-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 5, 25, 0.96);
+      backdrop-filter: blur(15px);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 25px;
+      transition: opacity 0.8s ease, visibility 0.8s;
+    }
+
+    .unlock-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gift-heart {
+      font-size: 80px;
+      animation: heartbeat 1.2s infinite ease-in-out;
+      cursor: pointer;
+      filter: drop-shadow(0 0 25px #ec4899);
+      margin-bottom: 20px;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    .unlock-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 38px;
+      color: #f472b6;
+      margin-bottom: 10px;
+      text-shadow: 0 0 15px rgba(244, 114, 182, 0.6);
+    }
+
+    .unlock-btn {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      border: none;
+      color: #fff;
+      padding: 14px 32px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(236, 72, 153, 0.5);
+      margin-top: 15px;
+      transition: transform 0.2s;
+    }
+
+    .unlock-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Main Glassmorphism Cards */
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 24px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(236, 72, 153, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .title-banner {
+      font-family: 'Dancing Script', cursive;
+      font-size: 36px;
+      background: linear-gradient(90deg, #f472b6, #c084fc, #fb7185);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 2px 8px rgba(244, 114, 182, 0.3));
+    }
+
+    .sub-title {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+      letter-spacing: 1px;
+    }
+
+    /* Floating Music Bar Widget */
+    .music-widget {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(236, 72, 153, 0.4);
+      padding: 8px 16px;
+      border-radius: 40px;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .disk-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ec4899, #31103f);
+      border: 2px solid #fff;
+      animation: spin 8s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .disk-icon.playing {
+      animation-play-state: running;
+    }
+
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    .music-info {
+      flex: 1;
+      text-align: left;
+    }
+
+    .song-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .artist {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .play-toggle {
+      background: #ec4899;
+      border: none;
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* Photo Slider Gallery */
+    .gallery-container {
+      position: relative;
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      border: 4px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .slide-wrapper {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      width: 100%;
+    }
+
+    .slide {
+      min-width: 100%;
+      position: relative;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .caption-tag {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+      padding: 20px 14px 12px;
+      font-size: 13px;
+      color: #fbcfe8;
+      font-weight: 500;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .prev-btn { left: 10px; }
+    .next-btn { right: 10px; }
+
+    /* Interactive Birthday Cake */
+    .cake-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cake {
+      position: relative;
+      width: 120px;
+      height: 90px;
+      background: #f472b6;
+      border-radius: 12px 12px 0 0;
+      box-shadow: inset 0 12px 0 #fbcfe8, inset 0 24px 0 #ec4899;
+      margin-top: 30px;
+    }
+
+    .candle {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 24px;
+      background: repeating-linear-gradient(45deg, #fb7185, #fb7185 5px, #fff 5px, #fff 10px);
+      border-radius: 3px;
+    }
+
+    .flame {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 16px;
+      background: #facc15;
+      border-radius: 50% 50% 20% 20%;
+      box-shadow: 0 0 12px #facc15, 0 0 20px #f97316;
+      animation: flicker 0.6s infinite alternate;
+      transition: opacity 0.5s;
+    }
+
+    .flame.off {
+      opacity: 0;
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1); }
+      100% { transform: translateX(-50%) scale(1.15) rotate(2deg); }
+    }
+
+    .cake-btn {
+      background: rgba(236, 72, 153, 0.2);
+      border: 1px solid #ec4899;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* Romantic Letter Box */
+    .letter-card {
+      text-align: left;
+      line-height: 1.7;
+      font-size: 14px;
+      color: #fbcfe8;
+      background: rgba(20, 8, 30, 0.6);
+      border-radius: 18px;
+      padding: 18px;
+      border-left: 4px solid #ec4899;
+    }
+
+    .letter-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 26px;
+      color: #f472b6;
+      margin-bottom: 8px;
+    }
+
+    /* Flip Reasons Cards */
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .reason-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 14px;
+      border-radius: 16px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      min-height: 80px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .reason-box:active {
+      transform: scale(0.96);
+      background: rgba(236, 72, 153, 0.2);
+      border-color: #ec4899;
+    }
+
+    /* Pop Balloons Game Section */
+    .balloon-box {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .balloon {
+      font-size: 38px;
+      cursor: pointer;
+      user-select: none;
+      animation: floatUp 3s infinite ease-in-out alternate;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-12px); }
+    }
+
+    footer {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Particle Canvas -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- First Screen: Unlock Surprise Overlay -->
+  <div class="unlock-overlay" id="unlockOverlay">
+    <div class="gift-heart" onclick="unlockSurprise()">💖</div>
+    <div class="unlock-title">Special Birthday Surprise</div>
+    <p style="font-size: 13px; color: rgba(255,255,255,0.7);">Click the Heart to unlock your birthday gift! ✨</p>
+    <button class="unlock-btn" onclick="unlockSurprise()">Open Surprise 🎁</button>
+  </div>
+
+  <div class="app-container">
+
+    <!-- Header & Music Banner -->
+    <div class="card">
+      <div class="title-banner">Happy Birthday My Love! 👑✨</div>
+      <div class="sub-title">TODAY IS ALL ABOUT YOU ❤️</div>
+
+      <div class="music-widget">
+        <div class="disk-icon" id="diskIcon"></div>
+        <div class="music-info">
+          <div class="song-name">Inaam (Special Track)</div>
+          <div class="artist">Jasleen Royal & Badshah</div>
+        </div>
+        <button class="play-toggle" id="playToggle" onclick="toggleAudio()">▶</button>
+      </div>
+    </div>
+
+    <!-- Photo Gallery Slider Card -->
+    <div class="card">
+      <div class="gallery-container">
+        <div class="slide-wrapper" id="slideWrapper">
+          <div class="slide">
+            <img src="1000120646.jpg" alt="Memory 1">
+            <div class="caption-tag">🌸 Traditional Mekhela Chador Elegance ✨</div>
+          </div>
+          <div class="slide">
+            <img src="1000120647.jpg" alt="Memory 2">
+            <div class="caption-tag">😊 Your Most Beautiful Cute Smile 💖</div>
+          </div>
+          <div class="slide">
+            <img src="1000120648.jpg" alt="Memory 3">
+            <div class="caption-tag">✨ Precious Sweet Memories Together 💕</div>
+          </div>
+        </div>
+
+        <button class="slider-btn prev-btn" onclick="moveSlide(-1)">❮</button>
+        <button class="slider-btn next-btn" onclick="moveSlide(1)">❯</button>
+      </div>
+    </div>
+
+    <!-- Interactive Birthday Cake -->
+    <div class="card">
+      <div class="cake-section">
+        <div class="cake">
+          <div class="candle">
+            <div class="flame" id="candleFlame"></div>
+          </div>
+        </div>
+        <p style="font-size: 13px; margin-top: 10px;">Make a wish and blow out the candle! 🎂</p>
+        <button class="cake-btn" onclick="blowCandle()">🕯️ Blow Candle</button>
+      </div>
+    </div>
+
+    <!-- Romantic Love Letter Card -->
+    <div class="card">
+      <div class="letter-card">
+        <div class="letter-title">Dearest Love, 💌</div>
+        <p>Happy Birthday to the most special and beautiful person in my life! 🌸</p>
+        <br>
+        <p>Apnar eibor cute smile aru mitha kotha bor-e mur protito din uniquely bright kori tole. May your year be filled with boundless joy, happiness, and all the love you deserve!</p>
+        <br>
+        <p style="font-weight: 600; color: #ec4899;">"Honthon pe naam tera hai, Tu hi inaam mera hai..." 💖</p>
+      </div>
+    </div>
+
+    <!-- Tap Reasons I Love You -->
+    <div class="card">
+      <div style="font-size: 15px; font-weight: 600; margin-bottom: 12px;">Tap Each Card to Reveal Secret ✨</div>
+      <div class="reasons-grid">
+        <div class="reason-box" onclick="this.innerHTML='Your Beautiful Smile 😊'">Tap to Reveal 💖</div>
+        <div class="reason-box" onclick="this.innerHTML='Your Kind Heart 🌸'">Tap to Reveal 💖</div>
+        <div class="reason-box" onclick="this.innerHTML='Your Cute Eyes ✨'">Tap to Reveal 💖</div>
+        <div class="reason-box" onclick="this.innerHTML='My Everything 👑'">Tap to Reveal 💖</div>
+      </div>
+    </div>
+
+    <!-- Pop Birthday Balloons -->
+    <div class="card">
+      <div style="font-size: 14px; font-weight: 600; margin-bottom: 8px;">Tap Balloons to Pop Love Hearts 🎈</div>
+      <div class="balloon-box">
+        <span class="balloon" onclick="popBalloon(this)">🎈</span>
+        <span class="balloon" onclick="popBalloon(this)">💖</span>
+        <span class="balloon" onclick="popBalloon(this)">🎈</span>
+        <span class="balloon" onclick="popBalloon(this)">🌸</span>
+      </div>
+    </div>
+
+    <footer>Created with Love for You ❤️</footer>
+
+  </div>
+
+  <!-- Audio Element with local file reference -->
+  <audio id="birthdaySong" src="jasleenroyal_20260806_013407_149.mp3" loop></audio>
+
+  <script>
+    // Particle Hearts & Confetti Background Canvas System
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function initCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', initCanvas);
+    initCanvas();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 8 + 3;
+        this.speedY = Math.random() * -1.5 - 0.5;
+        this.color = `hsl(${Math.random() * 60 + 320}, 100%, 75%)`;
+        this.opacity = Math.random() * 0.7 + 0.3;
+      }
+      update() {
+        this.y += this.speedY;
+        if (this.y < -10) {
+          this.y = canvas.height + 10;
+          this.x = Math.random() * canvas.width;
+        }
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.opacity;
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 40; i++) {
+      particles.push(new Particle());
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // Unlock Surprise Action
+    function unlockSurprise() {
+      const overlay = document.getElementById('unlockOverlay');
+      overlay.classList.add('hidden');
+      toggleAudio(true);
+      burstConfetti();
+    }
+
+    // Audio Player Toggle
+    const audio = document.getElementById('birthdaySong');
+    const diskIcon = document.getElementById('diskIcon');
+    const playToggle = document.getElementById('playToggle');
+
+    function toggleAudio(forcePlay = false) {
+      if (audio.paused || forcePlay) {
+        audio.play().then(() => {
+          diskIcon.classList.add('playing');
+          playToggle.innerText = '⏸';
+        }).catch(err => console.log('Audio autoplay blocked: ', err));
+      } else {
+        audio.pause();
+        diskIcon.classList.remove('playing');
+        playToggle.innerText = '▶';
+      }
+    }
+
+    // Photo Gallery Slider Logic
+    let currentSlide = 0;
+    const slideWrapper = document.getElementById('slideWrapper');
+    const totalSlides = 3;
+
+    function moveSlide(direction) {
+      currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+      slideWrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+    }
+
+    // Auto-advance photos every 4 seconds
+    setInterval(() => moveSlide(1), 4000);
+
+    // Candle Flame Blow Out
+    function blowCandle() {
+      const flame = document.getElementById('candleFlame');
+      flame.classList.add('off');
+      burstConfetti();
+    }
+
+    // Pop Balloon Function
+    function popBalloon(el) {
+      el.style.transform = 'scale(1.6)';
+      el.style.opacity = '0';
+      el.style.transition = 'all 0.3s ease';
+      setTimeout(() => {
+        el.innerText = '✨';
+        el.style.transform = 'scale(1)';
+        el.style.opacity = '1';
+      }, 350);
+    }
+
+    // Burst Confetti Hearts Particle Effect
+    function burstConfetti() {
+      for (let i = 0; i < 35; i++) {
+        const conf = document.createElement('div');
+        conf.innerText = ['💖', '🌸', '✨', '🎈', '🎂'][Math.floor(Math.random() * 5)];
+        conf.style.position = 'fixed';
+        conf.style.left = Math.random() * 100 + 'vw';
+        conf.style.top = Math.random() * 50 + 'vh';
+        conf.style.fontSize = (Math.random() * 20 + 20) + 'px';
+        conf.style.zIndex = '1000';
+        conf.style.transition = 'all 1.5s ease-out';
+        conf.style.pointerEvents = 'none';
+        document.body.appendChild(conf);
+
+        setTimeout(() => {
+          conf.style.transform = `translateY(${Math.random() * 200 + 100}px) rotate(${Math.random() * 360}deg)`;
+          conf.style.opacity = '0';
+        }, 50);
+
+        setTimeout(() => conf.remove(), 1600);
+      }
+    }
+  </script>
+</body>
+</html>
+
